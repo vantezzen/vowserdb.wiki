@@ -1,3 +1,52 @@
+sdb uses SQL like commands to manage databases and tables.<br />
+To create a new table with the name "test" and the columns "username", "password" and "mail", run<br />
+```PHP
+sdb::CREATE("test", array("username", "password", "mail"));
+```
+<br />
+Data can be inserted to the table via,
+```PHP
+sdb::INSERT(array("username" => "vantezzen", "password" => "1234"), "test");
+```
+<br />
+Note, that the column "mail" is left empty in this example. It will just be an empty value in the table.
+<br />
+To get data from the database, use
+```PHP
+sdb::SELECT("test", array("username" => "vantezzen"));
+```
+<br />
+The second argument can be left empty to get all columns.
+<br />
+Whenever you want to select something (not only in ```SELECT```, but also in ```UPDATE``` or ```DELETE```) you can use ```SMALLER THAN```, ```BIGGER THAN```, ```SMALLER EQUAL``` and ```BIGGER EQUAL``` to compare numbers, e.g.
+```PHP
+sdb::SELECT("test", array("timestamp" => "BIGGER THAN 100"));
+```
+or<br />
+```PHP
+sdb::SELECT("test", array("delete_at" => "SMALLER EQUAL " . time()));
+```
+<br />
+To update/change data in the database, use
+```PHP
+sdb::UPDATE("test", array("password" => "123456"), array("username" => "vantezzen"));
+```
+The second argument is the new data that will be inserted (in this case "```password```" will be set to "```123456```"). The third argument is the ```SELECT``` argument.
+Again, the third argument can be left empty to change all columns.
+<br />
+To delete data from the database, use
+```PHP
+sdb::DELETE("test", array("username" => "vantezzen"));
+```
+The second argument can be left empty to delete everything (similar to SQL's "TRUNCATE").
+<br />
+Optionally, you can also use the following command to get the same effect as ```DELETE``` with an empty second argument:<br />
+```PHP
+sdb::TRUNCATE("test");
+```
+<br />
+A command that doesn't exist in SQL, but does in sdb is ```CLEAR```. ```CLEAR``` deletes all empty lines in the database file to make it prettier and smaller. ```CLEAR``` is automatically run when you ```DELETE``` something.
+```PHP
 sdb::CLEAR("test");
 ```
 <br />
@@ -12,19 +61,4 @@ If you want to check, which tables exist, use
 sdb::TABLES();
 ```
 This function will just return an array of all your tables in your database.
-<br />
-<br />
-# migrate MySQL table
-<br />
-If you want to migrate your current MySQL table to a sdb table, you can use the ```MIGRATE``` function. ```MIGRATE``` takes the following arguments: ```($host, $username, $password, $database, $table, $where = "1")```. You can use the ```$where``` argument like a normal SQL ```WHERE``` statement or leave it empty("1") to migrate all entries in the table.
-<br />
-```PHP
-sdb::MIGRATE("localhost", "database-user", "password123", "test-database", "my-test-table", "`isadmin` = '0'");
-```
-<br />
-If you want to migrate a whole MySQL Database at once (with all it's tables), you can use ```MIGRATE_DB```. ```MIGRATE_DB``` uses almost the same arguments as ```MIGRATE```: ```($host, $username, $password, $database)```
-<br />
-```PHP
-sdb::MIGRATE_DB("localhost", "database-user", "password123, "test-database");
-```
 <br />
