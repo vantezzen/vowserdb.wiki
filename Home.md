@@ -1,1 +1,1 @@
-Welcome to the sdb wiki!
+Welcome to the vowserdb wiki!
