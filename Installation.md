@@ -1,27 +1,27 @@
-You can install sdb manually or with composer.<br />
+You can install vowserdb manually or with composer.<br />
 ## install manually
-Move the "sdb.php" script to your project folder and include it via<br />
+Move the "vowserdb.php" script to your project folder and include it via<br />
 ```PHP
-include("sdb.php");
+include("vowserdb.php");
 ```
 <br />
 ## install with composer
 Simply run
 <br />
 ```
-composer require sdb/sdb
+composer require vowserdb/vowserdb
 ```
 <br />
-or add ```sdb/sdb``` to your requirements.
+or add ```vowserdb/vowserdb``` to your requirements.
 <br />
-To include sdb, use the autoloader and use sdb\sdb
+To include vowserdb, use the autoloader and use vowserdb\ vowserdb
 <br />
 ```
 require __DIR__ . '/vendor/autoload.php';
-use sdb\sdb;
+use vowserdb\ vowserdb;
 ```
 <br />
 <br />
 ## after installation
-Create a new folder called "sdb" (the name of the folder can be changed in sdb.php) and give PHP/www-data enought file permissions to read and write to this folder.<br />
+Create a new folder called "vowserdb" (the name of the folder can be changed in vowserdb.php) and give PHP/www-data enought file permissions to read and write to this folder.<br />
 You can also create a .htaccess in that folder to deny all requests to the database directly.
