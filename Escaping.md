@@ -1,2 +1,0 @@
-Like MySQL, vowserdb has 'forbidden characters', that should not be used in the table. In vowserdb, these are the double-semicolon (';;') and a new line ('<br />
-'). Whenever something gets ```INSERT```-ed or ```SELECT```-ed, all inputted strings will be ```ESCAPE```-d, to remove these characters. If you want to avoid loosing these 'forbidden characters' from your strings, you can, for example, base64 encode the string before ```INSERT```-ing it to the table.
